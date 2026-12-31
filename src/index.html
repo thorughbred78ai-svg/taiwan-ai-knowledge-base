@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taiwan AI Knowledge Base / 台灣 AI 知識庫</title>
+<style>
+:root{--bg:#f6f8fa;--card:#fff;--text:#1f2328;--muted:#59636e;--border:#d1d9e0;--accent:#0969da}
+html[data-theme="dark"]{--bg:#0d1117;--card:#161b22;--text:#e6edf3;--muted:#9aa7b4;--border:#30363d;--accent:#58a6ff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:var(--bg);color:var(--text)}
+header{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;padding:1rem 1.2rem;border-bottom:1px solid var(--border)}
+h1{font-size:1.25rem;margin:0}.sub{color:var(--muted);font-size:.88rem}
+main{max-width:960px;margin:0 auto;padding:1rem;display:grid;gap:1rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem}
+textarea,input,select{width:100%;padding:.6rem;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+.row{display:flex;gap:.6rem;flex-wrap:wrap}.row>*{flex:1}
+button{padding:.6rem 1rem;border:1px solid var(--border);border-radius:8px;background:var(--accent);color:#fff;cursor:pointer;font:inherit}
+button.secondary{background:var(--card);color:var(--text)}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:.8rem;max-height:420px;overflow:auto}
+.cite{border-left:3px solid var(--accent);padding:.4rem .7rem;margin:.5rem 0;background:var(--bg)}
+small{color:var(--muted)} .warn{color:#b35900}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 data-i18n="title">台灣 AI 知識庫</h1>
+    <div class="sub" data-i18n="subtitle">指定資料夾 + 白名單網址 → 本機 RAG 檢索 → 本機 AI 回答並附引用</div>
+  </div>
+  <div class="row" style="flex:0 1 auto">
+    <select id="lang" aria-label="Language" style="width:auto">
+      <option value="zh-TW">繁體中文</option><option value="en">English</option>
+      <option value="ja">日本語</option><option value="ko">한국어</option>
+      <option value="fr">Français</option><option value="de">Deutsch</option>
+    </select>
+    <button class="secondary" id="theme" type="button">🌙</button>
+  </div>
+</header>
+<main>
+  <section class="card">
+    <p class="warn" data-i18n="warn">資安：勿輸入機密／個資；查無來源回 cannot_judge，不代表安全；回答須專家最終判斷。</p>
+    <label data-i18n="askLabel">提問</label>
+    <textarea id="q" rows="3" placeholder="例如：淹水預警要注意什麼？"></textarea>
+    <div class="row" style="margin-top:.6rem">
+      <button id="ask" type="button" data-i18n="askBtn">AI 回答（附引用）</button>
+      <button id="search" class="secondary" type="button" data-i18n="searchBtn">只檢索來源</button>
+    </div>
+    <div id="answer"></div>
+  </section>
+  <section class="card">
+    <h2 data-i18n="sourcesTitle">知識來源</h2>
+    <div id="status"><small>…</small></div>
+    <div class="row" style="margin-top:.6rem">
+      <button id="rebuild" class="secondary" type="button" data-i18n="rebuildBtn">重新索引資料夾</button>
+    </div>
+    <label style="display:block;margin-top:.8rem" data-i18n="urlLabel">加入白名單網址（https，預設 *.gov.tw）</label>
+    <div class="row">
+      <input id="url" type="url" placeholder="https://www.gov.tw/…">
+      <button id="addUrl" class="secondary" type="button" style="flex:0 0 auto" data-i18n="addUrlBtn">加入並索引</button>
+    </div>
+    <pre id="log" aria-live="polite"></pre>
+  </section>
+  <section class="card">
+    <h2 data-i18n="aiTitle">本機 AI</h2>
+    <div id="aiStatus"><small>…</small></div>
+    <div class="row" style="margin-top:.6rem">
+      <button id="aiStart" class="secondary" type="button">AI Start</button>
+      <button id="aiStop" class="secondary" type="button">AI Stop</button>
+    </div>
+  </section>
+</main>
+<script>
+const I18N={
+"zh-TW":{title:"台灣 AI 知識庫",subtitle:"指定資料夾 + 白名單網址 → 本機 RAG 檢索 → 本機 AI 回答並附引用",warn:"資安：勿輸入機密／個資；查無來源回 cannot_judge，不代表安全；回答須專家最終判斷。",askLabel:"提問",askBtn:"AI 回答（附引用）",searchBtn:"只檢索來源",sourcesTitle:"知識來源",rebuildBtn:"重新索引資料夾",urlLabel:"加入白名單網址（https，預設 *.gov.tw）",addUrlBtn:"加入並索引",aiTitle:"本機 AI"},
+en:{title:"Taiwan AI Knowledge Base",subtitle:"Folder + allowlisted URLs → local RAG retrieval → local AI answer with citations",warn:"Security: never enter secrets/personal data; no source = cannot_judge, not safe; expert final judgment required.",askLabel:"Question",askBtn:"AI answer (cited)",searchBtn:"Search sources only",sourcesTitle:"Knowledge sources",rebuildBtn:"Re-index folder",urlLabel:"Add allowlisted URL (https, default *.gov.tw)",addUrlBtn:"Add & index",aiTitle:"Local AI"},
+ja:{title:"台湾 AI ナレッジベース",subtitle:"フォルダ＋許可URL → ローカルRAG検索 → ローカルAI回答（引用付き）",warn:"セキュリティ：機密・個人情報を入力しないでください。出典なしは cannot_judge で、安全を意味しません。専門家の最終判断が必要です。",askLabel:"質問",askBtn:"AI回答（引用付き）",searchBtn:"出典のみ検索",sourcesTitle:"知識ソース",rebuildBtn:"フォルダを再索引",urlLabel:"許可URLを追加（https、既定 *.gov.tw）",addUrlBtn:"追加して索引",aiTitle:"ローカルAI"},
+ko:{title:"대만 AI 지식베이스",subtitle:"폴더 + 허용 URL → 로컬 RAG 검색 → 로컬 AI 답변(인용 포함)",warn:"보안: 비밀/개인정보를 입력하지 마세요. 출처 없음은 cannot_judge이며 안전을 뜻하지 않습니다. 전문가의 최종 판단이 필요합니다.",askLabel:"질문",askBtn:"AI 답변(인용 포함)",searchBtn:"출처만 검색",sourcesTitle:"지식 출처",rebuildBtn:"폴더 다시 색인",urlLabel:"허용 URL 추가(https, 기본 *.gov.tw)",addUrlBtn:"추가 및 색인",aiTitle:"로컬 AI"},
+fr:{title:"Base de connaissances IA de Taïwan",subtitle:"Dossier + URL autorisées → recherche RAG locale → réponse IA locale avec citations",warn:"Sécurité : ne saisissez jamais de secrets/données personnelles ; sans source = cannot_judge, pas « sûr » ; jugement final d'expert requis.",askLabel:"Question",askBtn:"Réponse IA (citée)",searchBtn:"Chercher les sources",sourcesTitle:"Sources de connaissances",rebuildBtn:"Réindexer le dossier",urlLabel:"Ajouter une URL autorisée (https, défaut *.gov.tw)",addUrlBtn:"Ajouter et indexer",aiTitle:"IA locale"},
+de:{title:"Taiwan KI-Wissensbasis",subtitle:"Ordner + erlaubte URLs → lokale RAG-Suche → lokale KI-Antwort mit Zitaten",warn:"Sicherheit: Keine Geheimnisse/Personendaten eingeben; keine Quelle = cannot_judge, nicht sicher; Experten-Endurteil erforderlich.",askLabel:"Frage",askBtn:"KI-Antwort (zitiert)",searchBtn:"Nur Quellen suchen",sourcesTitle:"Wissensquellen",rebuildBtn:"Ordner neu indexieren",urlLabel:"Erlaubte URL hinzufügen (https, Standard *.gov.tw)",addUrlBtn:"Hinzufügen & indexieren",aiTitle:"Lokale KI"}
+};
+const $=id=>document.getElementById(id);
+function applyLang(l){const d=I18N[l]||I18N["zh-TW"];document.querySelectorAll("[data-i18n]").forEach(e=>{if(d[e.dataset.i18n])e.textContent=d[e.dataset.i18n]});document.documentElement.lang=l;localStorage.setItem("hhhuang-lang6",l);$("lang").value=l;}
+const params=new URLSearchParams(location.search);
+applyLang(params.get("lang")||localStorage.getItem("hhhuang-lang6")||"zh-TW");
+$("lang").onchange=e=>applyLang(e.target.value);
+function applyTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem("hhhuang-theme",t);$("theme").textContent=t==="dark"?"☀️":"🌙";}
+applyTheme(localStorage.getItem("hhhuang-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+$("theme").onclick=()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+async function api(path,body){const r=await fetch(path,{method:body?"POST":"GET",headers:{"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});return{r,json:await r.json().catch(()=>({}))};}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderCitations(list){return (list||[]).map(c=>`<div class="cite"><b>[${c.n??""}] ${esc(c.title||c.source)}</b> <small>${esc(c.source)} · score ${esc(c.score)}</small><br>${esc(c.snippet)}</div>`).join("");}
+async function refresh(){
+  const s=await api("/api/status");
+  if(s.json.stats){$("status").innerHTML=`<small>folder: ${esc(s.json.kb_root)} · sources ${s.json.stats.sources} · chunks ${s.json.stats.chunks} · allowlist ${esc((s.json.url_allowlist||[]).join(", "))}</small>`+(s.json.sources||[]).map(x=>`<div class="cite">${esc(x.type)} · ${esc(x.source)}</div>`).join("");}
+  const a=await api("/api/ai/status");
+  $("aiStatus").innerHTML=`<small>model ${esc(a.json.default_local_model)} · think:false · enabled ${esc(a.json.ai_enabled)}</small>`;
+}
+$("ask").onclick=async()=>{$("answer").innerHTML="<small>…</small>";const{r,json}=await api("/api/ask",{q:$("q").value});
+  $("answer").innerHTML=json.answer?`<p>${esc(json.answer)}</p>`+renderCitations(json.citations):`<p class="warn">${esc(json.status)}: ${esc(json.reason||"")}</p>`+renderCitations(json.citations);};
+$("search").onclick=async()=>{const{r,json}=await api("/api/search",{q:$("q").value});
+  $("answer").innerHTML=json.hits?renderCitations(json.hits.map((h,i)=>({...h,n:i+1}))):`<p class="warn">${esc(json.status)}: ${esc(json.reason||"")}</p>`;};
+$("rebuild").onclick=async()=>{const{r,json}=await api("/api/index/rebuild",{});$("log").textContent=JSON.stringify(json,null,2);refresh();};
+$("addUrl").onclick=async()=>{const{r,json}=await api("/api/index/url",{url:$("url").value.trim()});$("log").textContent=JSON.stringify(json,null,2);refresh();};
+$("aiStart").onclick=async()=>{await api("/api/ai/start",{});refresh();};
+$("aiStop").onclick=async()=>{await api("/api/ai/stop",{});refresh();};
+refresh();
+</script>
+</body>
+</html>

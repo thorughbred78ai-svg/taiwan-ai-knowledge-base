@@ -1,0 +1,27 @@
+[package]
+name = "taiwan-ai-knowledge-base"
+version = "0.1.0"
+edition = "2021"
+description = "Taiwan AI knowledge base / 台灣 AI 知識庫: local RAG over a chosen folder and allowlisted URLs, BM25+TF-IDF retrieval, local Ollama answers with citations; no cloud, no personal data"
+license = "MIT"
+repository = "https://github.com/thorughbred78ai-svg/taiwan-ai-knowledge-base"
+keywords = ["axum","rag","knowledge-base","taiwan","ollama"]
+categories = ["web-programming::http-server"]
+
+[features]
+default = ["mimalloc"]
+mimalloc = ["dep:mimalloc"]
+
+[dependencies]
+mimalloc = { version = "3", optional = true, default-features = false }
+axum = "0.8"
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

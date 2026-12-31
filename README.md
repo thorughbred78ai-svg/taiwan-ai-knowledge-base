@@ -1,0 +1,47 @@
+# Taiwan AI Knowledge Base / 台灣 AI 知識庫
+
+Local-first RAG knowledge base (Rust flagship): index a chosen folder
+and allowlisted URLs, retrieve with BM25 + TF-IDF hybrid search, and
+answer with a local Ollama model (`qwen3.5:0.8b`, `think:false`)
+with citations. No cloud path; confidential material never leaves
+the machine. Unknown = `cannot_judge`, never fabricated, never "safe".
+
+本機優先 RAG 知識庫（Rust 旗艦規格）：索引指定資料夾與白名單網址，
+BM25 + TF-IDF 混合檢索，本機 Ollama 回答並附引用。無雲端路徑，
+機密不離開本機；查無來源回 `cannot_judge`，不捏造、不代表安全。
+
+## Run / 執行
+
+```sh
+KB_ROOT=./knowledge cargo run --release   # http://127.0.0.1:8940
+```
+
+Environment: `KB_ROOT` (folder to index), `KB_URL_ALLOWLIST`
+(comma-separated domains, default `gov.tw`), `OLLAMA_URL`
+(default `http://127.0.0.1:11434`), `KB_MODEL`
+(default `qwen3.5:0.8b`), `BIND_ADDR` / `PORT` (default 8940).
+
+## API
+
+- `POST /api/ask {q}` — cited local-AI answer
+- `POST /api/search {q, top_k}` — retrieved chunks only
+- `POST /api/index/rebuild` — re-index `KB_ROOT`
+- `POST /api/index/url {url}` — index an allowlisted https URL
+- `GET /api/status`, `/api/health`, `/api/ai/status`,
+  `/api/evidence`, `/api/geo/catalog`, `/api/security`
+
+## Security / 資安
+
+Binds 127.0.0.1; CSP/nosniff/frame-DENY/no-referrer/no-store;
+URL sources are https + allowlist only, no redirects, no
+IP/localhost (SSRF guard); symlinks not followed; file/size caps;
+no personal data collection. External deployment requires auth +
+TLS + operator authorization. AI output needs expert final judgment
+(Taiwan Executive Yuan generative-AI guidelines).
+
+## Demo
+
+See `docs/DEMO.md`. Hosted demo is not verified; run locally.
+Screenshot: `docs/screenshot.png` (real local capture).
+
+Creator: HHHuang. License: MIT.

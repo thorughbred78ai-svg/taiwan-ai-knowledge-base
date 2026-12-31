@@ -1,0 +1,1 @@
+Taiwan AI Knowledge Base: local Rust RAG, folder+allowlisted URL ingestion, BM25/TF-IDF, Ollama qwen3.5:0.8b think:false cited answers, cannot_judge honesty, port 8940.

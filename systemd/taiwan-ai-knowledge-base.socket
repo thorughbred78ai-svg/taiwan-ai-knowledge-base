@@ -1,0 +1,8 @@
+[Unit]
+Description=Taiwan AI Knowledge Base socket
+
+[Socket]
+ListenStream=127.0.0.1:8940
+
+[Install]
+WantedBy=sockets.target

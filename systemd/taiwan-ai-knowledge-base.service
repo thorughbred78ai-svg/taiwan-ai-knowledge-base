@@ -1,0 +1,12 @@
+[Unit]
+Description=Taiwan AI Knowledge Base
+After=network.target
+
+[Service]
+ExecStart=%h/projects/taiwan-ai-knowledge-base/target/release/taiwan-ai-knowledge-base
+WorkingDirectory=%h/projects/taiwan-ai-knowledge-base
+Environment=KB_ROOT=%h/projects/taiwan-ai-knowledge-base/knowledge
+Restart=no
+
+[Install]
+WantedBy=default.target
