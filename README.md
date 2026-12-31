@@ -1,5 +1,12 @@
 # Taiwan AI Knowledge Base / 台灣 AI 知識庫
 
+<!-- hh-flagship-demo-v1 -->
+> **Static hosted demo:** [https://thorughbred78ai-svg.github.io/flagship-demo.html#taiwan-ai-knowledge-base](https://thorughbred78ai-svg.github.io/flagship-demo.html#taiwan-ai-knowledge-base) — screenshot + synthetic sample output, no backend/live data. **Local trial:** `KB_ROOT=./knowledge cargo run --release` → http://127.0.0.1:8940
+
+[繁體中文](README.md) | [English](README.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md)
+
+![Screenshot](docs/screenshot.png)
+
 Local-first RAG knowledge base (Rust flagship): index a chosen folder
 and allowlisted URLs, retrieve with BM25 + TF-IDF hybrid search, and
 answer with a local Ollama model (`qwen3.5:0.8b`, `think:false`)
