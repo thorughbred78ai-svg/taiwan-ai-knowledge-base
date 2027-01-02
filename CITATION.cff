@@ -3,7 +3,7 @@ message: "If you use this software, please cite it as below."
 title: "Taiwan AI Knowledge Base"
 authors:
   - name: "HHHuang"
-license: MIT
+license: "MIT OR Apache-2.0"
 repository-code: "https://github.com/thorughbred78ai-svg/taiwan-ai-knowledge-base"
 abstract: "Local-first Rust RAG: index a chosen folder and allowlisted https URLs, retrieve with BM25 + TF-IDF, and get cited answers from a local Ollama model; unknown questions return cannot_judge. No cloud, no personal data."
 keywords:

@@ -95,4 +95,4 @@ TLS + operator authorization. AI output needs expert final judgment
 See `docs/DEMO.md`. Hosted demo is not verified; run locally.
 Screenshot: `docs/screenshot.png` (real local capture).
 
-Creator: HHHuang. License: MIT.
+Creator: HHHuang. License: MIT OR Apache-2.0.
