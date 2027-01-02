@@ -1,5 +1,21 @@
 # Taiwan AI Knowledge Base / 台灣 AI 知識庫
 
+![Demo](docs/demo.gif)
+
+## Docker (one command)
+
+```bash
+docker run --rm -p 127.0.0.1:8940:8940 ghcr.io/thorughbred78ai-svg/taiwan-ai-knowledge-base:latest
+# then open http://127.0.0.1:8940/
+```
+
+Or build locally: `docker compose up --build`. The container binds
+`0.0.0.0:8940` internally; the example publishes on loopback only.
+This service has no login by default — do not expose it to the public
+internet without a reverse proxy / access control. Docker 一鍵啟動如上；
+預設僅綁本機，對外暴露前請加存取控制。
+
+
 <!-- hh-flagship-demo-v1 -->
 > **Static hosted demo:** [https://thorughbred78ai-svg.github.io/flagship-demo.html#taiwan-ai-knowledge-base](https://thorughbred78ai-svg.github.io/flagship-demo.html#taiwan-ai-knowledge-base) — screenshot + synthetic sample output, no backend/live data. **Local trial:** `KB_ROOT=./knowledge cargo run --release` → http://127.0.0.1:8940
 
