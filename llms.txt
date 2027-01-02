@@ -1,1 +1,7 @@
 Taiwan AI Knowledge Base: local Rust RAG, folder+allowlisted URL ingestion, BM25/TF-IDF, Ollama qwen3.5:0.8b think:false cited answers, cannot_judge honesty, port 8940.
+
+## Discovery
+- Architecture diagram: https://github.com/thorughbred78ai-svg/taiwan-ai-knowledge-base/blob/main/docs/architecture.png
+- Social preview: https://github.com/thorughbred78ai-svg/taiwan-ai-knowledge-base/blob/main/docs/social-preview.png
+- Documentation: https://github.com/thorughbred78ai-svg/taiwan-ai-knowledge-base/tree/main/docs
+- Showcase: https://thorughbred78ai-svg.github.io/

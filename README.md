@@ -3,6 +3,8 @@
 <!-- hh-flagship-demo-v1 -->
 > **Static hosted demo:** [https://thorughbred78ai-svg.github.io/flagship-demo.html#taiwan-ai-knowledge-base](https://thorughbred78ai-svg.github.io/flagship-demo.html#taiwan-ai-knowledge-base) — screenshot + synthetic sample output, no backend/live data. **Local trial:** `KB_ROOT=./knowledge cargo run --release` → http://127.0.0.1:8940
 
+**Taiwan AI Knowledge Base** is a local-first Rust MIT RAG service: index your folders and allowlisted URLs, retrieve with BM25 + TF-IDF, and get cited answers from a local Ollama model — unknown questions return `cannot_judge`.
+
 [繁體中文](README.md) | [English](README.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Français](README.fr.md) | [Deutsch](README.de.md)
 
 ![Screenshot](docs/screenshot.png)
