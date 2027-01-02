@@ -9,6 +9,14 @@
 
 ![Screenshot](docs/screenshot.png)
 
+## Use cases / When to use
+
+- Ask cited questions over your own documents without cloud upload.
+- Build a small local knowledge base for a team, office or research topic.
+- Index allowlisted public URLs alongside local files with SSRF guards.
+
+Not for: Not a neural-embedding or PDF pipeline; answers are only as good as indexed sources and unknown questions return cannot_judge.
+
 ## Architecture
 
 ![Taiwan AI Knowledge Base architecture: a chosen folder and allowlisted https URLs are indexed locally, retrieved with BM25 plus TF-IDF hybrid search, and answered by a local Ollama model with citations; unknown questions return cannot_judge.](docs/architecture.png)

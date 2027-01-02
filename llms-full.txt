@@ -1,0 +1,45 @@
+# Taiwan AI Knowledge Base — llms-full.txt
+
+Local-first Rust RAG: index a chosen folder and allowlisted https URLs, retrieve with BM25 + TF-IDF, and get cited answers from a local Ollama model; unknown questions return cannot_judge. No cloud, no personal data.
+
+Source note: compiled from README.md and docs/ in this repository; follow links for full text. Creator: HHHuang. License: MIT.
+
+## Install / run
+
+    git clone https://github.com/thorughbred78ai-svg/taiwan-ai-knowledge-base && cd taiwan-ai-knowledge-base
+    KB_ROOT=./knowledge cargo run --release  # http://127.0.0.1:8940
+
+## Architecture
+
+- Diagram: https://github.com/thorughbred78ai-svg/taiwan-ai-knowledge-base/blob/main/docs/architecture.png
+- README: https://github.com/thorughbred78ai-svg/taiwan-ai-knowledge-base/blob/main/README.md
+
+## Use cases / When to use
+
+- Ask cited questions over your own documents without cloud upload.
+- Build a small local knowledge base for a team, office or research topic.
+- Index allowlisted public URLs alongside local files with SSRF guards.
+
+Not for: Not a neural-embedding or PDF pipeline; answers are only as good as indexed sources and unknown questions return cannot_judge.
+
+## Documentation index
+
+- docs/API.md: https://github.com/thorughbred78ai-svg/taiwan-ai-knowledge-base/blob/main/docs/API.md
+- docs/AUDIT.md: https://github.com/thorughbred78ai-svg/taiwan-ai-knowledge-base/blob/main/docs/AUDIT.md
+- docs/BENCHMARK.md: https://github.com/thorughbred78ai-svg/taiwan-ai-knowledge-base/blob/main/docs/BENCHMARK.md
+- docs/BUILD.md: https://github.com/thorughbred78ai-svg/taiwan-ai-knowledge-base/blob/main/docs/BUILD.md
+- docs/DEMO.md: https://github.com/thorughbred78ai-svg/taiwan-ai-knowledge-base/blob/main/docs/DEMO.md
+- docs/FLAGSHIP-PARITY.md: https://github.com/thorughbred78ai-svg/taiwan-ai-knowledge-base/blob/main/docs/FLAGSHIP-PARITY.md
+- docs/GEO-INTEGRATION.md: https://github.com/thorughbred78ai-svg/taiwan-ai-knowledge-base/blob/main/docs/GEO-INTEGRATION.md
+- docs/KNOWLEDGE-BASE.md: https://github.com/thorughbred78ai-svg/taiwan-ai-knowledge-base/blob/main/docs/KNOWLEDGE-BASE.md
+- docs/PERSONAL-DATA-PROTECTION.md: https://github.com/thorughbred78ai-svg/taiwan-ai-knowledge-base/blob/main/docs/PERSONAL-DATA-PROTECTION.md
+- docs/PRIVACY.md: https://github.com/thorughbred78ai-svg/taiwan-ai-knowledge-base/blob/main/docs/PRIVACY.md
+- docs/SBOM.md: https://github.com/thorughbred78ai-svg/taiwan-ai-knowledge-base/blob/main/docs/SBOM.md
+- docs/SPEC-COMPLIANCE.md: https://github.com/thorughbred78ai-svg/taiwan-ai-knowledge-base/blob/main/docs/SPEC-COMPLIANCE.md
+- docs/STRENGTHS.md: https://github.com/thorughbred78ai-svg/taiwan-ai-knowledge-base/blob/main/docs/STRENGTHS.md
+- docs/UI-THEME.md: https://github.com/thorughbred78ai-svg/taiwan-ai-knowledge-base/blob/main/docs/UI-THEME.md
+
+## Limits
+
+Not a neural-embedding or PDF pipeline; answers are only as good as indexed sources and unknown questions return cannot_judge.
+Missing or unavailable data is reported as cannot_judge — never as safe, good, or zero. AI output requires professional judgement.
