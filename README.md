@@ -7,6 +7,24 @@
 
 ![Screenshot](docs/screenshot.png)
 
+## Architecture
+
+![Taiwan AI Knowledge Base architecture: a chosen folder and allowlisted https URLs are indexed locally, retrieved with BM25 plus TF-IDF hybrid search, and answered by a local Ollama model with citations; unknown questions return cannot_judge.](docs/architecture.png)
+
+<details>
+<summary>Architecture diagram source (Mermaid)</summary>
+
+```mermaid
+flowchart LR
+  DOCS[Folder KB_ROOT + allowlisted URLs] --> INDEX[Indexer: chunks]
+  INDEX --> RETRIEVE[BM25 + TF-IDF retrieval]
+  RETRIEVE --> AI[Local Ollama with citations]
+  AI --> API[Browser / API]
+```
+
+</details>
+
+
 Local-first RAG knowledge base (Rust flagship): index a chosen folder
 and allowlisted URLs, retrieve with BM25 + TF-IDF hybrid search, and
 answer with a local Ollama model (`qwen3.5:0.8b`, `think:false`)
